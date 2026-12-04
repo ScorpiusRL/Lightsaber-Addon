@@ -1,0 +1,11 @@
+{
+  "weapons": [
+    {
+      "id": "training_saber",
+      "damage": 7.0,
+      "speed": 1.6,
+      "durability": 900,
+      "repair": "minecraft:amethyst_shard"
+    }
+  ]
+}
