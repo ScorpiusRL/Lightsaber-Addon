@@ -16,7 +16,8 @@
 - [x] Register training_saber directly with NeoForge DeferredRegister.
 - [x] Handle right-click toggle in the item class and retain the eight-tick model-property animation.
 - [x] Add the item to the vanilla Combat creative tab.
-- [ ] Pass CI compile for 0.2.1.
+- [x] Pass GitHub Actions compilation for 0.2.1 code.
+- [x] Set the displayed mod version to 0.2.1 in NeoForge metadata.
 - [ ] Confirm creative-tab visibility and /give in the player's client.
 - [ ] Confirm activation/deactivation and animation in-game.
 - [ ] Verify state sync between server and tracking clients.
@@ -25,4 +26,4 @@
 - The transition remains a 2D item-model animation, not a 3D emissive blade.
 - No block illumination or custom activation sound.
 - This prototype is not yet a native Unbound Gear/mastery weapon; that integration needs a lifecycle-safe route.
-- The 0.2.1 build and all gameplay behavior must be tested in Minecraft before being called complete.
+- The code has compiled, but the new 0.2.1 item behavior has not yet been tested in Minecraft.

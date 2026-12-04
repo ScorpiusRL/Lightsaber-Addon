@@ -15,6 +15,7 @@ NeoForge add-on for Unbound 0.17.0, Minecraft 1.21.1.
 - A client item property animates extension/retraction over eight ticks using five sprite/model stages.
 - Russian and English item translations.
 - Unbound add-on entry point remains active and confirms its namespace/API version in the log.
+- GitHub Actions compilation passed for the 0.2.1 code commit; the JAR artifact is attached to that workflow.
 
 ### Why the item is registered by NeoForge
 
