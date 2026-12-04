@@ -1,35 +1,51 @@
 # Lightsaber Addon for Unbound
 
-NeoForge add-on for **Unbound 0.17.0**, Minecraft **1.21.1**.
+NeoForge add-on for Unbound 0.17.0, Minecraft 1.21.1.
 
 ## Build target
 - Java 21
 - NeoForge 21.1.265+
-- Unbound 0.17.0 (CurseForge file ID `9842703`)
-- GeckoLib 4.9.6 (CurseForge file ID `9939003`)
+- Unbound 0.17.0 (CurseForge file ID 9842703)
+- GeckoLib 4.9.6 (CurseForge file ID 9939003)
 
-## Current prototype 0.2.0
-- Unbound-native training saber defined in `assets/unbound_lightsabers/gear.json`.
-- A custom `ignite` ability toggles the active state stored in the ItemStack custom-data component.
-- An item property maps the transition to five sprite/model stages over eight ticks.
-- Russian and English item/ability translations.
+## Current prototype 0.2.1
 
-**Build status:** GitHub Actions compilation passed for commit `2692fbdf634625a9b8a3472f2a0fe909fed654b3`. The JAR is available as the workflow artifact. The project has not yet been verified in a launched Minecraft client or dedicated server.
+- A normal NeoForge-registered training_saber item, added to the vanilla Combat creative tab.
+- Right-click toggles the blade state, stored in the ItemStack custom-data component.
+- A client item property animates extension/retraction over eight ticks using five sprite/model stages.
+- Russian and English item translations.
+- Unbound add-on entry point remains active and confirms its namespace/API version in the log.
 
-The current transition is a first-person-friendly item sprite animation. It is not yet a 3D emissive blade, does not illuminate nearby blocks, and has not yet been confirmed working in-game.
+### Why the item is registered by NeoForge
+
+The 0.2.0 in-game log showed that Unbound 0.17.0 read gear.json before the add-on's UnboundAddon.register callback. The catalog therefore rejected a custom ability that had not yet been registered. Version 0.2.1 avoids that load-order trap: it registers the prototype directly as a normal add-on item and handles blade activation in the item itself. The empty gear.json is retained only to avoid a stale catalogue entry.
+
+This means the prototype is not yet an Unbound Gear/mastery weapon. We can revisit that integration once the item/rendering foundation is stable and the exact 0.17.0 API lifecycle is verified.
+
+## Current limitations
+
+- The blade transition is a 2D item-model animation, not yet a full 3D glowing blade.
+- The visual blade does not illuminate nearby blocks.
+- Activation and state updates compile, but still need in-game verification.
+- Multiplayer synchronization of the item state is expected through normal ItemStack component updates, but must be tested with a dedicated server and another client.
+- No custom activation sound yet.
 
 ## Build
-Run `gradle build` using JDK 21. GitHub Actions builds on every push and uploads the JAR artifact.
+
+Run gradle build using JDK 21. GitHub Actions builds on every push and uploads the JAR artifact.
 
 ## Next
-1. Confirm the Unbound ability catalogue is discovered and the `use` trigger toggles the stack component.
-2. Test active-state synchronization on a dedicated server with two clients.
-3. Replace the sprite blade with a custom 3D item renderer and full-bright core/glow layers.
-4. Add Player Animator first-person / third-person animations.
-5. Add attacks, blocks, dodge and saber throw.
+
+1. Confirm the item appears in the Combat creative tab and that /give @s unbound_lightsabers:training_saber works.
+2. Confirm right-click activation/deactivation and the eight-tick transition.
+3. Test state synchronization on a dedicated server with two clients.
+4. Replace the sprite blade with a custom 3D item renderer and full-bright core/glow layers.
+5. Add Player Animator first-person / third-person animations.
+6. Add attacks, blocks, dodge and saber throw.
 
 ## Architecture
-- Uses only Unbound's public `me.moltea.unbound.api` package.
-- Gear abilities are registered in `UnboundAddon.register`.
-- Gameplay toggle is performed by the server; clients render the synchronized ItemStack component.
+
+- Uses Unbound's public UnboundAddon entry point; no internal Unbound implementation packages.
+- Registers the standalone prototype with NeoForge DeferredRegister.
+- Server owns state changes; Minecraft synchronizes the updated ItemStack component.
 - Time manipulation and TACZ support are out of scope.

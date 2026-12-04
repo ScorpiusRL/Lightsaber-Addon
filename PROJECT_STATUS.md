@@ -9,17 +9,20 @@
 - Later: hilt/crystal customization, temples, meditation, scrolls and Force skills.
 - Multiplayer compatibility required. TACZ deferred. Time-slow excluded.
 
-## Milestone 0.2.0 — blade activation prototype
-- [x] Compile against Unbound 0.17.0 / NeoForge 1.21.1 in GitHub Actions.
-- [x] Register a custom Unbound gear ability to toggle blade state on the held stack.
-- [x] Add client item property that animates extension/retraction over 8 ticks.
-- [x] Add five progressive blade sprite/model stages plus unlit hilt sprite.
-- [x] Package JAR artifact from the successful GitHub Actions build.
-- [ ] Verify runtime add-on discovery and ability invocation in a real client.
+## Milestone 0.2.1 — reliable item registration
+- [x] Diagnose the 0.2.0 failure from the player's latest.log.
+- [x] Confirm the add-on itself is discovered and registered.
+- [x] Remove the custom ability reference from gear.json; Unbound 0.17.0 processes that catalogue before the add-on callback.
+- [x] Register training_saber directly with NeoForge DeferredRegister.
+- [x] Handle right-click toggle in the item class and retain the eight-tick model-property animation.
+- [x] Add the item to the vanilla Combat creative tab.
+- [ ] Pass CI compile for 0.2.1.
+- [ ] Confirm creative-tab visibility and /give in the player's client.
+- [ ] Confirm activation/deactivation and animation in-game.
 - [ ] Verify state sync between server and tracking clients.
 
 ## Current limitations
-- The current blade transition is a 2D item-model animation, not yet a full 3D glowing blade.
-- The light is visual only; it does not illuminate nearby blocks.
-- The transition and ability trigger are compile-tested only; they still need a real Minecraft client test.
-- Multiplayer state synchronization is not yet game-tested.
+- The transition remains a 2D item-model animation, not a 3D emissive blade.
+- No block illumination or custom activation sound.
+- This prototype is not yet a native Unbound Gear/mastery weapon; that integration needs a lifecycle-safe route.
+- The 0.2.1 build and all gameplay behavior must be tested in Minecraft before being called complete.
