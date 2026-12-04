@@ -1,31 +1,24 @@
 # Project status
 
-## Scope agreed with the player
+## Agreed scope
+- Minecraft 1.21.1 + NeoForge; target Unbound 0.17.0.
+- First-person presentation is the priority, with third-person support.
+- Familiar Minecraft-style controls; custom hit/block system without Souls-like complexity.
+- Light/heavy attacks, block, dodge/dash and saber throw.
+- Blade glow, swing trails, impact effects and activation/deactivation animation/sounds.
+- Later: hilt/crystal customization, temples, meditation, scrolls and Force skills.
+- Multiplayer compatibility required. TACZ deferred. Time-slow excluded.
 
-- A focused, high-quality lightsaber add-on for Unbound 0.17.0, Minecraft 1.21.1, NeoForge.
-- First-person presentation is the priority; third-person presentation must also work.
-- Preserve familiar Minecraft controls where possible.
-- Add bespoke hit/blocking logic without becoming a Souls-like game.
-- Desired combat actions: light attack, heavy attack, block, dodge/dash and saber throw.
-- Distinct animation sets for single, double-bladed and paired sabers are a future goal.
-- Visual priorities: blade glow, swing trails, impact effects, activation/deactivation animation and sound.
-- Later systems: kyber-like crystals, hilt customization, exploration temples, meditation, scrolls and Force skills.
-- Multiplayer compatibility is required.
-- TACZ integration is deferred.
-- Time manipulation / time-slow is excluded for now.
+## Milestone 0.2.0 — blade activation prototype
+- [x] Compile against Unbound 0.17.0 / NeoForge 1.21.1 in GitHub Actions (0.1.1).
+- [x] Register a custom Unbound gear ability to toggle blade state on the held stack.
+- [x] Add client item property that animates extension/retraction over 8 ticks.
+- [x] Add five progressive blade sprite/model stages plus unlit hilt sprite.
+- [ ] Pass CI compile for 0.2.0.
+- [ ] Verify runtime add-on discovery and ability invocation in a real client.
+- [ ] Verify state sync between server and tracking clients.
 
-## Current milestone: 0.1.1 — bootstrap and repository
-
-- [x] Confirm target is CurseForge Unbound by Moltea, 0.17.0, NeoForge 1.21.1, file ID 9842703.
-- [x] Confirm public add-on API contract and automatic NeoForge discovery.
-- [x] Add basic Gradle/NeoForge project structure.
-- [x] Add first Unbound gear catalogue entry and item model references.
-- [x] Pin Unbound and GeckoLib development artifacts.
-- [x] Add GitHub Actions build workflow.
-- [ ] Pass CI compilation against the exact Unbound JAR.
-- [ ] Launch client and dedicated server.
-- [ ] Confirm the gear catalogue item appears and can be held/used.
-
-## Known limitations
-
-The project has not yet been compiled in this workspace because Gradle and dependency artifacts are not available here. Do not treat this as a tested release JAR until GitHub Actions and a game launch pass.
+## Current limitations
+- The current blade transition is a 2D item-model animation, not yet a full 3D glowing blade.
+- The light is visual only; it does not illuminate nearby blocks.
+- The transition and ability trigger are compile-tested only after the new commit; they still need a real Minecraft test.

@@ -5,7 +5,18 @@
       "damage": 7.0,
       "speed": 1.6,
       "durability": 900,
-      "repair": "minecraft:amethyst_shard"
+      "repair": "minecraft:amethyst_shard",
+      "ability": {
+        "kind": "unbound_lightsabers:ignite",
+        "trigger": "use"
+      },
+      "levels": [
+        {
+          "xp": 0,
+          "cooldown": 1,
+          "params": {}
+        }
+      ]
     }
   ]
 }

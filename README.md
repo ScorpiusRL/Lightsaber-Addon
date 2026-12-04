@@ -1,49 +1,33 @@
 # Lightsaber Addon for Unbound
 
-A NeoForge add-on for **Unbound 0.17.0**, Minecraft **1.21.1**.
+NeoForge add-on for **Unbound 0.17.0**, Minecraft **1.21.1**.
 
-The project starts with a small compatibility prototype: an Unbound-native weapon entry, its item model/texture and the public `UnboundAddon` entry point. The first deliverable is deliberately small; custom blade rendering, activation, player animations and combat logic will be layered on after the project is launched against the real Unbound installation.
-
-## Target environment
-
-- Minecraft 1.21.1
+## Build target
 - Java 21
-- NeoForge 21.1.265 or newer
+- NeoForge 21.1.265+
 - Unbound 0.17.0 (CurseForge file ID `9842703`)
-- GeckoLib 4.9.3 or newer (development dependency pinned to 4.9.6, CurseForge file ID `9939003`)
-- ModDevGradle 2.0.148
+- GeckoLib 4.9.6 (CurseForge file ID `9939003`)
+
+## Current prototype
+- Unbound-native training saber defined in `assets/unbound_lightsabers/gear.json`.
+- A custom `ignite` ability toggles the active state stored in the ItemStack custom-data component.
+- An item property maps the transition to five sprite/model stages over eight ticks.
+- Russian and English item/ability translations.
+
+The current transition is a first-person-friendly item sprite animation. It is not yet a 3D emissive blade, does not illuminate nearby blocks, and has not yet been verified in a launched Minecraft client or dedicated server.
 
 ## Build
+Run `gradle build` using JDK 21. GitHub Actions builds on every push and uploads the JAR artifact.
 
-Install a Java 21 JDK and Gradle 8.8 or newer, then run:
+## Next
+1. Confirm the Unbound ability catalogue is discovered and the `use` trigger toggles the stack component.
+2. Test active-state synchronization on a dedicated server with two clients.
+3. Replace the sprite blade with a custom 3D item renderer and full-bright core/glow layers.
+4. Add Player Animator first-person / third-person animations.
+5. Add attacks, blocks, dodge and saber throw.
 
-```bash
-gradle build
-```
-
-The distributable JAR will be in `build/libs/`.
-
-GitHub Actions also builds the project on pushes and pull requests. A successful build artifact is uploaded by the workflow. The project has **not yet been verified in a launched Minecraft client or dedicated server**; CI compilation is the next check.
-
-## First prototype contents
-
-- `UnboundLightsaberAddon` implements Unbound's public `UnboundAddon` interface. On NeoForge, Unbound discovers this class automatically because it is public, implements the interface and has a public no-argument constructor.
-- `assets/unbound_lightsabers/gear.json` defines a test weapon using Unbound's own gear catalogue. Unbound reads the add-on catalogue and creates the gear item with its gear/mastery integration.
-- The model, texture and language files provide the first item presentation.
-
-## Planned next steps
-
-1. Get a clean CI build against the exact Unbound 0.17.0 JAR.
-2. Launch client and dedicated server; confirm the weapon appears and behaves as expected.
-3. Replace the placeholder sprite with a Blockbench hilt model and a GeckoLib `GeoItem` renderer.
-4. Implement server-authoritative activation state and a custom blade render pass (core + glow + optional trail).
-5. Add first-person hand animations and third-person player animations; validate multiplayer synchronization before depending on an animation library.
-6. Add attacks, hit detection, blocking, dodge and saber throw.
-
-## Important architecture decisions
-
-- The add-on does not modify Unbound's files or use Mixins for its public integration.
-- Data catalogue files live under `assets/<namespace>/`, as required by Unbound's add-on documentation. This is not a datapack under `data/`.
-- Server gameplay decisions (activation state, hit results, cooldowns and throw ownership) must be authoritative on the server. Client-side rendering must only display replicated state.
-- Time-slowing abilities are out of scope for the first versions.
-- TACZ support is explicitly deferred.
+## Architecture
+- Uses only Unbound's public `me.moltea.unbound.api` package.
+- Gear abilities are registered in `UnboundAddon.register`.
+- Gameplay toggle is performed by the server; clients render the synchronized ItemStack component.
+- Time manipulation and TACZ support are out of scope.

@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="unbound_lightsabers"
-version="0.1.1"
+version="0.2.0"
 displayName="Lightsaber Addon"
 authors="ScorpiusRL"
 description='''Adds customizable lightsabers and cinematic combat features to Unbound.'''
