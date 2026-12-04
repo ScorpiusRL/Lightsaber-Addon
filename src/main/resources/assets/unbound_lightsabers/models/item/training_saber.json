@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "unbound_lightsabers:item/training_saber"
+  }
+}
