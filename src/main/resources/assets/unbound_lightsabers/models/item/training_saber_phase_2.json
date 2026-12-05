@@ -2,6 +2,7 @@
   "parent": "minecraft:item/handheld",
   "gui_light": "front",
   "textures": {
+    "layer0": "unbound_lightsabers:item/training_saber_transparent",
     "hilt": "unbound_lightsabers:item/training_saber_3d",
     "blade": "unbound_lightsabers:item/training_saber_3d",
     "particle": "unbound_lightsabers:item/training_saber_3d"

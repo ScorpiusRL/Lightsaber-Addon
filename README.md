@@ -8,15 +8,15 @@ NeoForge add-on for Unbound 0.17.0, Minecraft 1.21.1.
 - Unbound 0.17.0 (CurseForge file ID 9842703)
 - GeckoLib 4.9.6 (CurseForge file ID 9939003)
 
-## Current prototype 0.2.2
+## Current prototype 0.2.3
 
 - A normal NeoForge-registered `training_saber` item, added to the vanilla Combat creative tab.
 - Right-click toggles the blade state, stored in the ItemStack custom-data component.
-- Holding right-click no longer repeats the toggle: the item remains in an invisible use state until the button is released.
-- A three-dimensional item model now defines the hilt and energy blade.
-- The blade extends and retracts over eight ticks using five geometry stages.
+- Holding right-click produces one toggle until the button is released.
+- The model uses a 3D hilt and energy blade, with five separate blade-length stages.
+- Item model inheritance has a transparent `layer0` fallback so the handheld parent has a valid base texture without drawing a flat sprite over the 3D geometry.
+- The base model keeps the five `blade_phase` overrides that select the extension stages.
 - Russian and English item translations.
-- Unbound add-on entry point remains active and confirms its namespace/API version in the log.
 
 ### Why the item is registered by NeoForge
 
@@ -26,11 +26,11 @@ This means the prototype is not yet an Unbound Gear/mastery weapon. We can revis
 
 ## Current limitations
 
-- The blade is three-dimensional, but it does not yet use a dedicated full-bright/emissive renderer.
+- The blade geometry is 3D but does not yet have a dedicated full-bright/emissive renderer.
 - The blade does not illuminate nearby blocks.
-- Custom activation/deactivation sounds, swing trails, and impact effects are not implemented yet.
-- Multiplayer synchronization of the item state is expected through normal ItemStack component updates, but still needs a dedicated-server test with another client.
-- The 0.2.2 build must still be tested in Minecraft after CI completes.
+- Custom activation/deactivation sounds, ignition particles, swing trails, and impact effects are not implemented yet.
+- Multiplayer synchronization still needs a dedicated-server test with a second client.
+- The 0.2.3 build must be tested in Minecraft after CI completes.
 
 ## Build
 
@@ -38,7 +38,7 @@ Run Gradle with JDK 21. GitHub Actions builds on every push and uploads the JAR 
 
 ## Next
 
-1. Verify the 0.2.2 hold-to-toggle behavior and three-dimensional model in-game.
+1. Verify the 0.2.3 item appears in inventory and in the hand, and that the five blade stages render.
 2. Add full-bright blade rendering, activation/deactivation sounds, and short ignition particles.
 3. Add Player Animator first-person / third-person animations.
 4. Implement light/heavy attacks, blocking, dodge, and saber throw.

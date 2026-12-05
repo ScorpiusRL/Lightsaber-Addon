@@ -2,6 +2,7 @@
   "parent": "minecraft:item/handheld",
   "gui_light": "front",
   "textures": {
+    "layer0": "unbound_lightsabers:item/training_saber_transparent",
     "hilt": "unbound_lightsabers:item/training_saber_3d",
     "blade": "unbound_lightsabers:item/training_saber_3d",
     "particle": "unbound_lightsabers:item/training_saber_3d"
@@ -482,6 +483,38 @@
           "texture": "#hilt"
         }
       }
+    }
+  ],
+  "overrides": [
+    {
+      "predicate": {
+        "unbound_lightsabers:blade_phase": 0.01
+      },
+      "model": "unbound_lightsabers:item/training_saber_phase_1"
+    },
+    {
+      "predicate": {
+        "unbound_lightsabers:blade_phase": 0.21
+      },
+      "model": "unbound_lightsabers:item/training_saber_phase_2"
+    },
+    {
+      "predicate": {
+        "unbound_lightsabers:blade_phase": 0.41
+      },
+      "model": "unbound_lightsabers:item/training_saber_phase_3"
+    },
+    {
+      "predicate": {
+        "unbound_lightsabers:blade_phase": 0.61
+      },
+      "model": "unbound_lightsabers:item/training_saber_phase_4"
+    },
+    {
+      "predicate": {
+        "unbound_lightsabers:blade_phase": 0.81
+      },
+      "model": "unbound_lightsabers:item/training_saber_phase_5"
     }
   ]
 }
