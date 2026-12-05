@@ -4,9 +4,11 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 
@@ -20,8 +22,25 @@ public final class LightsaberItem extends Item {
     public static final String ACTIVE_TAG = "unbound_lightsabers_blade_active";
     public static final String TOGGLE_TIME_TAG = "unbound_lightsabers_blade_toggle_time";
 
+    /**
+     * Keep the item in its use state until the player releases right-click.
+     * This makes one press produce one toggle instead of re-triggering while held.
+     */
+    private static final int HOLD_DURATION_TICKS = 72_000;
+
     public LightsaberItem(Properties properties) {
         super(properties);
+    }
+
+    @Override
+    public int getUseDuration(ItemStack stack, LivingEntity entity) {
+        return HOLD_DURATION_TICKS;
+    }
+
+    @Override
+    public UseAnim getUseAnimation(ItemStack stack) {
+        // The item captures the input without playing the eating/drinking pose.
+        return UseAnim.NONE;
     }
 
     @Override
@@ -39,6 +58,8 @@ public final class LightsaberItem extends Item {
             stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
         }
 
-        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+        // CONSUME starts the long, invisible use state on both sides.
+        // Minecraft ends it when the right mouse button is released.
+        return InteractionResultHolder.consume(stack);
     }
 }
